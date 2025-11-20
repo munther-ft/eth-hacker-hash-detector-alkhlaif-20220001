@@ -1,0 +1,80 @@
+Hash Type Detector & MD5 Generator  
+Field Training– Cybersecurity  
+Student Name: Munther Ibrahim Ayed Al-Khalifi  
+Student ID: 202220225  
+University: Irbid National University  
+Instructor/Supervisor: ____________________  
+Date: ____________________
+
+
+
+Abstract :
+This project presents a simple command-line cybersecurity tool developed in Python and designed to run on Kali Linux. The tool provides two main functionalities: detecting the type of a given hash and generating MD5 hashes from plaintext input. Hash detection is based on validating whether the input consists of hexadecimal characters and then matching its length with well-known cryptographic hash lengths, including MD5, SHA1, SHA256, SHA384, and SHA512. The tool also features an interactive menu and a one-shot CLI mode, which allows users to perform hash detection directly via command-line arguments. The project emphasizes clean input validation, user-friendly design, and the use of Python’s standard library without external dependencies. This report explains the purpose, methodology, implementation design, results, limitations, and potential improvements for future development.
+Introduction :
+Hash functions play an important role in cybersecurity, digital forensics, and data integrity verification. Identifying the type of a hash is an essential step when analyzing stored credentials, verifying file integrity, or understanding how certain systems secure their data. Similarly, generating hashes such as MD5 helps in validating and testing hashing mechanisms.
+This project aims to create a lightweight and educational tool that performs two functions: detecting the type of an unknown hash and generating MD5 hashes from plaintext. The tool is meant to serve as a practical exercise during cybersecurity field training, reinforcing fundamental concepts such as hashing, input validation, and command-line interface design.
+
+
+
+Methodology / Design :
+The tool is implemented in Python using only standard libraries (hashlib, re, and sys).
+The methodology consists of the following steps:
+Hash Detection
+1.	The user inputs a suspected hash string.
+2.	The program removes any whitespace and checks if the string contains only hexadecimal characters.
+3.	The length of the string is compared to known hash lengths:
+o	MD5 → 32
+o	SHA1 → 40
+o	SHA256 → 64
+o	SHA384 → 96
+o	SHA512 → 128
+4.	If the input is valid hex and its length matches one of the known sizes, the tool displays the possible hash type.
+5.	If the input is not hex or has an unknown length, an appropriate error message is displayed.
+
+MD5 Generation
+1.	The user provides a plaintext string.
+2.	The tool encodes the text using UTF-8.
+3.	The MD5 digest is generated using Python’s hashlib function.
+4.	The MD5 result is printed in hexadecimal format.
+
+
+User Interface
+The tool supports:
+•	Interactive Menu Mode (choose actions 1, 2, or 3)
+•	One-Shot CLI Mode by running:
+python3 hash_task1.py <hash_string>
+
+Results / Example Runs :
+Several tests were performed on Kali Linux to validate the tool:
+1. Detecting an MD5 hash
+A 32-character hex string was entered, and the program correctly identified it as MD5.
+ 
+2. Detecting a SHA256 hash
+A 64-character hex string was entered, and the tool successfully recognized it as SHA256.
+ 
+3. Generating an MD5 hash
+Plaintext input ("hello") was converted into its correct MD5 digest.
+ 
+4. Error Handling
+When non-hexadecimal input was entered, the tool displayed an error message indicating invalid input.
+Screenshots of all the above results are included in the screenshots/ folder.
+ 
+Discussion / Limitations :
+Although the tool performs its required functions effectively, it has several limitations:
+•	The detection method is length-based only, which means:
+o	Any random hex string with a matching length will be recognized as a hash type, even if it is not a real hash.
+•	The tool does not analyze entropy or perform deep validation on hash formats.
+•	It cannot distinguish between different algorithms that share the same output length (though not required for this assignment).
+•	Only MD5 generation is supported; other hash algorithms are not included.
+Possible Improvements
+•	Add SHA1/SHA256 generation.
+•	Add entropy analysis to determine if a hash looks "real."
+•	Add colorized terminal output for better UX.
+•	Develop a GUI version in the future.
+Conclusion :
+This project successfully demonstrates practical understanding of hash identification and MD5 generation using Python on Kali Linux. The tool meets all functional requirements, including interactive operation, CLI support, input validation, and clean output design. Through this assignment, essential cybersecurity concepts such as hashing, hexadecimal validation, command-line utilities, and software documentation were reinforced. The project provides a solid foundation for building more advanced cryptographic tools in future cybersecurity training.
+References :
+1. Python Official Documentation — hashlib
+2.Kali Linux Documentation
+3. Cryptographic Hash Function Standards (MD5, SHA Families)
+
